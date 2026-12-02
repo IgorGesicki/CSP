@@ -1,6 +1,7 @@
 import numpy as np
 import matplotlib.pyplot as plt
 import random
+from numba import njit
 
 r= 1/2
 k=1
@@ -19,6 +20,7 @@ def h(i, jx, jy, lat):
     nei = neighbours(i)
     return jx*(lat[nei[1]]+lat[nei[2]])+jy*(lat[nei[0]]+lat[nei[3]])
 
+@njit
 def sweepHB(lat, b, jx, jy):
     for k in range(L*L):
         i = ((np.random.randint(0,high=L)), (np.random.randint(0,high=L)))
